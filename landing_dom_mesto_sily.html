@@ -1,0 +1,382 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Mulish:wght@300;400;500;600&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --dg:#2D5A27;
+  --mg:#4A7C42;
+  --lg:#C8DFC4;
+  --pg:#EBF3E9;
+  --bg:#F5F0E8;
+  --wb:#E8DFC8;
+  --db:#C4B89A;
+  --bk:#1A1A1A;
+  --dkgr:#3A3A3A;
+  --gr:#666;
+  --wh:#ffffff;
+}
+
+html{scroll-behavior:smooth;}
+body{font-family:'Mulish',sans-serif;background:var(--bg);color:var(--bk);line-height:1.6;font-size:15px;}
+
+/* HERO */
+.hero{
+  background:var(--dg);
+  padding:0;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:-60px;right:-60px;
+  width:320px;height:320px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.03);
+  pointer-events:none;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:-80px;left:10%;
+  width:200px;height:200px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.04);
+  pointer-events:none;
+}
+.hero-inner{padding:52px 40px 0;}
+.hero-tag{
+  display:inline-block;
+  background:var(--lg);
+  color:#1A3D17;
+  font-family:'Mulish',sans-serif;
+  font-size:11px;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;
+  padding:5px 14px;border-radius:2px;
+  margin-bottom:24px;
+}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:52px;font-weight:700;
+  color:var(--wh);
+  line-height:1.1;
+  margin-bottom:12px;
+  animation:fadeUp .7s ease both;
+}
+.hero h1 em{color:var(--lg);font-style:normal;}
+.hero-sub{
+  color:rgba(255,255,255,.65);
+  font-size:15px;font-weight:300;
+  margin-bottom:32px;
+  max-width:420px;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:8px;
+  margin-bottom:0;
+  animation:fadeUp .7s .2s ease both;
+}
+.chip{
+  background:rgba(255,255,255,.1);
+  color:rgba(255,255,255,.85);
+  font-size:12px;font-weight:500;
+  padding:6px 14px;border-radius:2px;
+  letter-spacing:.04em;
+}
+.hero-bar{
+  background:var(--mg);
+  padding:14px 40px;
+  display:flex;flex-wrap:wrap;gap:24px;
+  margin-top:32px;
+}
+.hero-bar-item{
+  display:flex;align-items:center;gap:8px;
+  color:var(--wh);font-size:13px;font-weight:500;
+}
+.hero-bar-item span.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--lg);flex-shrink:0;
+}
+
+/* SECTIONS */
+section{padding:52px 40px;}
+section+section{padding-top:44px;}
+
+.sec-eye{
+  font-family:'Mulish',sans-serif;
+  font-size:11px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--mg);margin-bottom:8px;
+}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:34px;font-weight:700;
+  color:var(--bk);margin-bottom:0;
+  line-height:1.15;
+}
+.divider{
+  height:2px;background:var(--dg);
+  margin:14px 0 28px;width:48px;
+}
+
+/* INTRO QUOTE */
+.quote-block{
+  background:var(--wh);
+  border-left:4px solid var(--dg);
+  padding:24px 28px;
+  border-radius:0 4px 4px 0;
+}
+.quote-block p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:19px;font-style:italic;
+  color:var(--dkgr);line-height:1.65;
+}
+
+/* FOR WHOM */
+.for-whom{background:var(--pg);}
+.for-whom-box{
+  background:var(--wh);
+  border-left:4px solid var(--mg);
+  padding:20px 24px;
+  border-radius:0 4px 4px 0;
+}
+.for-whom-box p{color:var(--dkgr);font-size:15px;}
+.for-whom-box strong{color:var(--dg);}
+
+/* PROGRAM */
+.program{background:var(--bg);}
+.prog-list{margin-top:4px;}
+.prog-item{
+  display:flex;align-items:flex-start;gap:14px;
+  padding:13px 0;
+  border-bottom:1px solid var(--wb);
+  opacity:0;
+  transform:translateX(-12px);
+  transition:opacity .4s ease, transform .4s ease;
+}
+.prog-item.visible{opacity:1;transform:none;}
+.prog-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--mg);flex-shrink:0;
+  margin-top:6px;
+}
+.prog-text{font-size:14px;color:var(--dkgr);line-height:1.55;}
+
+.result-box{
+  margin-top:24px;
+  background:var(--dg);
+  padding:20px 24px;
+  border-radius:2px;
+}
+.result-box p{
+  color:var(--lg);font-size:15px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-style:italic;
+}
+.result-box strong{color:var(--wh);font-style:normal;}
+
+/* WHY */
+.why{background:var(--wh);}
+.why-cards{display:flex;flex-direction:column;gap:14px;}
+.why-card{
+  background:var(--bg);
+  border-top:3px solid var(--dg);
+  padding:18px 20px;
+  border-radius:0 0 4px 4px;
+}
+.why-card h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:600;
+  color:var(--bk);margin-bottom:4px;
+}
+.why-card p{font-size:13px;color:var(--mg);font-style:italic;}
+
+/* BIO */
+.bio{background:var(--pg);}
+.bio-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;
+  color:var(--dg);margin-bottom:4px;
+}
+.bio-subtitle{
+  font-size:13px;color:var(--gr);
+  font-style:italic;margin-bottom:20px;
+}
+.bio p{font-size:14px;color:var(--dkgr);margin-bottom:12px;line-height:1.65;}
+.dir-list{margin-top:16px;}
+.dir-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--wb);
+  background:var(--wh);
+  padding:10px 14px;
+  margin-bottom:4px;
+  border-radius:2px;
+}
+.dir-dot{
+  width:6px;height:6px;border-radius:50%;
+  background:var(--mg);flex-shrink:0;margin-top:5px;
+}
+.dir-text{font-size:13px;color:var(--dkgr);}
+
+/* CTA */
+.cta{
+  background:var(--wb);
+  border-top:3px solid var(--dg);
+  padding:48px 40px;
+  text-align:center;
+}
+.cta-eye{
+  font-size:11px;font-weight:600;
+  letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gr);margin-bottom:10px;
+}
+.cta-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:56px;font-weight:700;
+  color:var(--dg);line-height:1;
+  margin-bottom:8px;
+}
+.cta-meta{font-size:13px;color:var(--gr);}
+.cta-btn{
+  display:inline-block;
+  margin-top:24px;
+  background:var(--dg);
+  color:var(--wh);
+  font-family:'Mulish',sans-serif;
+  font-size:13px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;
+  padding:14px 36px;
+  border-radius:2px;
+  text-decoration:none;
+  transition:background .2s;
+  cursor:pointer;
+  border:none;
+}
+.cta-btn:hover{background:var(--mg);}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Лендинг практикума «Как сделать свой дом комфортным, счастливым и безопасным» — Татьяна Кукарская, Пенза</h2>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">Практикум · Пенза</div>
+    <h1>«Как сделать свой дом<br><em>комфортным, счастливым</em><br>и безопасным»</h1>
+    <p class="hero-sub">Сакральные знания об энергетике пространства — для тех, кто хочет жить осознанно и создать дома настоящее место силы.</p>
+    <div class="hero-chips">
+      <div class="chip">Очистка пространства</div>
+      <div class="chip">Стихии и баланс</div>
+      <div class="chip">Защита дома</div>
+      <div class="chip">Зеркала и обереги</div>
+    </div>
+  </div>
+  <div class="hero-bar">
+    <div class="hero-bar-item"><span class="dot"></span>2 дня по 2 часа</div>
+    <div class="hero-bar-item"><span class="dot"></span>Живое участие</div>
+    <div class="hero-bar-item"><span class="dot"></span>5 000 рублей</div>
+    <div class="hero-bar-item"><span class="dot"></span>Ведёт Татьяна Кукарская</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<section style="background:var(--wh);padding:44px 40px;">
+  <div class="quote-block">
+    <p>Сакральные знания — это накопленный поколениями опыт понимания закономерностей жизни, природы и человека. Сегодня люди вновь обращаются к ним не из любопытства, а потому что ищут ответы, которые невозможно найти только логикой. Для тех, кто хочет жить осознанно и научиться использовать силы природы себе во благо.</p>
+  </div>
+</section>
+
+<!-- FOR WHOM -->
+<section class="for-whom">
+  <div class="sec-eye">Для кого</div>
+  <div class="sec-title">Кому будет полезен практикум</div>
+  <div class="divider"></div>
+  <div class="for-whom-box">
+    <p>Тем, кто интересуется развитием, верит во что-то большее, чем ум, и готов к новым возможностям. Подходит для всех профессий. <strong>Возраст 18+</strong></p>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section class="program">
+  <div class="sec-eye">Программа</div>
+  <div class="sec-title">Что будет на практикуме</div>
+  <div class="divider"></div>
+  <div class="prog-list" id="progList">
+    <div class="prog-item"><div class="prog-dot"></div><div class="prog-text">Как очищать пространство от влияния негативных событий и тяжёлых состояний</div></div>
+    <div class="prog-item"><div class="prog-dot"></div><div class="prog-text">Как работают стихии Огня, Земли, Воды и Воздуха — свойства и последствия их дисбаланса</div></div>
+    <div class="prog-item"><div class="prog-dot"></div><div class="prog-text">Практики восстановления и усиления энергий стихий</div></div>
+    <div class="prog-item"><div class="prog-dot"></div><div class="prog-text">Влияние цвета на атмосферу дома и эмоциональное состояние человека</div></div>
+    <div class="prog-item"><div class="prog-dot"></div><div class="prog-text">Способы повышения вибраций пространства для привлечения здоровья, любви, творчества и достатка</div></div>
+    <div class="prog-item"><div class="prog-dot"></div><div class="prog-text">Как предметы интерьера влияют на атмосферу жилища</div></div>
+    <div class="prog-item"><div class="prog-dot"></div><div class="prog-text">Способы энергетической защиты дома и семьи</div></div>
+    <div class="prog-item"><div class="prog-dot"></div><div class="prog-text">Правильная работа с зеркалами для гармонизации пространства и защиты от негатива</div></div>
+    <div class="prog-item"><div class="prog-dot"></div><div class="prog-text">Практические рекомендации по организации пространства для долгосрочной гармонии</div></div>
+  </div>
+  <div class="result-box">
+    <p>В результате вы сможете управлять энергией пространства своего жилья — <strong>себе и своим близким во благо.</strong></p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why">
+  <div class="sec-eye">Почему мы приглашаем</div>
+  <div class="sec-title">Татьяна Кукарская</div>
+  <div class="divider"></div>
+  <div class="why-cards">
+    <div class="why-card">
+      <h3>Без соцсетей — расписание на полгода вперёд</h3>
+      <p>Результаты говорят сами за себя</p>
+    </div>
+    <div class="why-card">
+      <h3>Уже приезжала к нам — участники изменили свои жизни</h3>
+      <p>Проверено на практике в Пензе</p>
+    </div>
+    <div class="why-card">
+      <h3>Сакральные знания передаёт бережно и системно</h3>
+      <p>Глубина, структура и уважение к каждому участнику</p>
+    </div>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="bio">
+  <div class="sec-eye">О тренере</div>
+  <div class="bio-name">Кукарская Татьяна Георгиевна</div>
+  <div class="bio-subtitle">Исследователь возможностей человека, преподаватель, автор образовательных программ</div>
+  <p>По базовому образованию — математик (Тюменский государственный университет). Системное мышление позволило соединить фундаментальный подход с многолетними исследованиями возможностей человеческого сознания.</p>
+  <p>Более 20 лет изучает биоэнергетику, развитие памяти, интуиции и правополушарного мышления. Автор программы развития памяти (авт. свидетельство №4721528), автор научных публикаций. Обучила тысячи людей в России и за рубежом — Таиланд, Тибет, Непал, ОАЭ, Беларусь, Казахстан.</p>
+  <div class="dir-list">
+    <div class="dir-item"><div class="dir-dot"></div><div class="dir-text">Развитие интеллектуальных и неординарных способностей человека</div></div>
+    <div class="dir-item"><div class="dir-dot"></div><div class="dir-text">Возможности психики и биоэнергетики</div></div>
+    <div class="dir-item"><div class="dir-dot"></div><div class="dir-text">Развитие памяти, внимания и интуиции</div></div>
+    <div class="dir-item"><div class="dir-dot"></div><div class="dir-text">Практики оздоровления и омоложения организма</div></div>
+    <div class="dir-item"><div class="dir-dot"></div><div class="dir-text">Работа с внутренними ресурсами человека</div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta">
+  <div class="cta-eye">Стоимость участия</div>
+  <div class="cta-price">5 000 ₽</div>
+  <div class="cta-meta">Ведёт Татьяна Кукарская · tris72.ru</div>
+  <button class="cta-btn" onclick="sendPrompt('Хочу записаться на практикум')">Записаться на практикум</button>
+</div>
+
+<script>
+const items = document.querySelectorAll('.prog-item');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('visible'), i*60);
+    }
+  });
+},{threshold:0.1});
+items.forEach(el => obs.observe(el));
+</script>
